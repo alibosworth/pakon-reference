@@ -6,9 +6,101 @@ give an owner something to compare against when they open their own machine.
 
 Everything on this page is **one F-135+**, serial 16402, photographed from the
 component side of its main board on 24 August 2026. Getting to that view needs
-the bottom plate off, which is four security screws, with the scanner
-unplugged. Nothing here requires the scanner to be powered, and there is no
-reason to power it with the plate off.
+the bottom plate off, with the scanner unplugged. Nothing here requires the
+scanner to be powered, and there is no reason to power it with the plate off.
+
+## Opening the scanner
+
+"The 2011 service manual" below is the Pakon *F-135 / F-135 Plus Service
+Manual*. Its PDF was created on 28 February 2011, and its SHA-256 starts
+`714dfb75`. "The February 2006 manual" is the *F135 Service Manual*. Its PDF
+was created on 22 February 2006, and its SHA-256 starts `97cebc1c`. Both are
+in the [pakon-archive](https://pakon-archive.github.io/) project.
+
+1. Disconnect the power and USB cables.
+2. Turn the scanner over. Remove the four Torx T10 screws and the bottom
+   plate.
+3. Remove the four cross-head screws under the bottom plate. They hold the
+   plastic top case to the metal bottom case.
+4. Set the scanner on its feet. Lift off the top case.
+
+[DOCUMENTED] from the 2011 service manual, which gives the tools as a Torx
+T10 driver and a medium Phillips screwdriver. [CONFIRMED] on this unit.
+
+The 2011 service manual says that a Torx tool is kept below the film catch
+bin. Its photograph of the place shows the recess under the curved end of
+the case, beside the bottom plate, with a bar held across it by two clips.
+[DOCUMENTED] The manual does not say what the film catch bin is. It is
+probably the curved end of the top case, and the bar in the clips is
+probably the tool. [INFERRED] from the photograph. This unit has no clips or
+other mounting points for a tool in that recess. [CONFIRMED] on this unit. The
+manual does not say which model or case is in its photograph.
+
+The February 2006 manual calls the bottom plate screws Phillips screws. The
+2011 service manual and this unit have Torx screws.
+
+| Screws | Count | Drive | Thread | Overall length | Diameter |
+|---|---|---|---|---|---|
+| Bottom plate | 4 | Torx T10, not the security type | Fine, pitch about 0.5 mm | 10.3 mm | 2.91 mm |
+| Plastic top case to metal bottom case | 4 | Cross-head. A PH1 bit fits. | Coarse, pitch about 1.35 mm | 14.8 mm | 3.08 mm |
+| Film transport assembly to chassis | 4 | Torx T10 | Not recorded | 12.21 mm | Not measured |
+
+[CONFIRMED] on this unit. The owner looked at the drives and the threads, and
+measured the lengths and diameters with calipers. The overall length includes
+the head. Each pitch is from one caliper measurement across several crests.
+On a bottom plate screw, 1.5 mm from the first crest to the fourth is three
+pitches. On a top case screw, 6.75 mm from the first crest to the sixth is
+five pitches.
+
+The bottom plate screws are probably M3 machine screws with the standard
+0.5 mm pitch, because their pitch is 0.5 mm and their diameter is just under
+3 mm. The top case screws are probably self-tapping screws for plastic. Their
+pitch of about 1.35 mm is much coarser than the 0.5 mm pitch of an M3 machine
+screw. [INFERRED] from the measurements. No nut or thread gauge was tried.
+
+### The film transport and its shims
+
+The film transport is held to the chassis by four Torx screws with two
+rectangular washers. Two rectangular shims are under it. [DOCUMENTED] from
+the 2011 service manual. The shims on this unit are 1.05 mm thick.
+[CONFIRMED] on this unit.
+
+The shims set the skew of the film transport. A skewed transport gives a
+slanted image. Pakon set the skew when it calibrated the scanner at
+manufacture. [DOCUMENTED] from the 2011 service manual.
+
+Before you lift the transport, record where each shim is. Put each shim back
+in the same position. Push the transport against the bar across the back of
+the scanner, then tighten the four screws. Do not remove that bar. Lower the
+transport carefully, because its light cavity fits inside the light ring on
+the LED board, and it can bend the LEDs. [DOCUMENTED] from the 2011 service
+manual.
+
+The lens clamp is glued after the lens is focused with a factory fixture.
+Removal of the CCD board, the lens or the film transport can put the scanner
+out of focus. [DOCUMENTED] from the 2011 service manual.
+
+> **A note about the Pakon implementation.** After the film transport is
+> replaced, the 2011 service manual tells the technician to run Motor Speed
+> Calibration in the OEM calibration software. The motor speeds it sets are
+> per-unit values in the scanner's EEPROM. See
+> [calibration](../calibration.md).
+
+### The CCD board
+
+Torx T10 screws hold the CCD board. [CONFIRMED] on this unit. Their number
+and size were not recorded.
+
+The 2011 service manual says that four screws hold the CCD board, and that
+the two centre screws on the back of the board must not be removed.
+Shims set the tilt of the CCD chip relative to the film transport, so that
+both ends of the line are in focus. Pakon set the tilt at manufacture. A
+replacement CCD chip needs Pakon's calibration tools. [DOCUMENTED] from the
+2011 service manual.
+
+> **A note about the Pakon implementation.** After the CCD board is replaced,
+> the 2011 service manual tells the technician to run Color Calibration in the
+> OEM calibration software.
 
 ## What is missing
 
@@ -21,14 +113,17 @@ be inferred from what has:
 - **The light board**, which differs between the two models: the Plus has a
   thermoelectric cooler and temperature sensing the base F-135 lacks, which is
   why their LED current ceilings differ.
-- **The motor board.**
+- **The motor board.** The motor and its encoder are identified under
+  [the motor and its encoder](#the-motor-and-its-encoder), but not
+  photographed.
 - **The reverse of the main board**, so whether the two EEPROMs below are the
   only ones in the scanner is not known.
 - **Any base F-135.** Its main board is PCB #125039A, a separate design rather
   than a revision of the one here, so no part or marking on this page can be
   assumed to apply to it.
-- **The DX sensor area**, where an open question about which detectors read
-  the barcode is still unresolved (see [DX barcode](../dx-barcode.md)).
+- **The DX sensors in place.** The sensors are photographed off the scanner
+  in [DX barcode](../dx-barcode.md#the-dx-sensors-of-serial-16402). Where they
+  sit along the film track has not been photographed.
 
 ## The main board
 
@@ -147,6 +242,31 @@ Marks that have been read but not identified, in case someone recognises one:
 
 `JM83AF` on the `U39` motor driver and `JM83AB` on `U33` share a prefix, so
 that field is a National lot code rather than part of either part number.
+
+## The motor and its encoder
+
+Read off the parts by the owner of the unit. Not photographed.
+
+| Part | Marks | What it is |
+|---|---|---|
+| Motor | `Globe Motors`, `415A836 12 VDC`, Pakon part number `12488`, date code `0845`, serial number `4946` | A 12 V DC motor made by Globe Motors |
+| Encoder, the black plastic part at the end of the motor that takes the cable | `HEDS-5505 F04`, `0822 A` | An Avago (formerly Agilent and HP) HEDS-5500 series optical encoder |
+
+[CONFIRMED] on this unit: the marks. The motor serial number belongs to the
+motor, not to the scanner.
+
+In the HEDS-5500 ordering code, `F` is 256 cycles per revolution on two
+channels, and `04` is a 5/32 inch shaft. [DOCUMENTED] from the Avago
+HEDS-55xx/56xx datasheet ordering table, as read from a copy at
+[Digi-Key](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2988/HEDM-55xx,560x,%20HEDS-55xx,56xx.pdf).
+Two quadrature channels at 256 cycles give 1024 counts per revolution of the
+motor shaft.
+
+The motor is a brushed DC motor with a feedback encoder, not a stepper motor.
+The motor driver at `U39` is an H-bridge, which drives a brushed DC motor.
+[INFERRED] from the parts. The date codes `0822` and `0845` are probably
+year and week, 2008 weeks 22 and 45. [INFERRED] from the format, which
+matches the dated parts on the main board.
 
 ## Contributing
 
