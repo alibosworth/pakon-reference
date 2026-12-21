@@ -8,6 +8,25 @@ published; each entry links the page it touched. Newest first.
 
 ## 2026-12-21
 
+- **Correction, `calibration.md`:** the page said that the lamp lights only
+  while the film transport runs, so the bright calibration pass must be
+  taken with the motor moving. [INFERRED] It now says the LEDs light with the
+  motor stopped, and that the pass does not need the motor. On serial 16402
+  a light hold lit each LED with the motor stopped and the transport
+  removed.
+
+- **Correction, the thermoelectric cooler:** `scanner-family.md`,
+  `command-reference.md` and `usb-identity-and-firmware.md` said the cooler
+  cools the CCD and is on the F-135+ only. `per-unit-data-and-safety.md` and
+  `resources/hardware-images.md` said the base F-135 has no cooler, and that
+  this is why the LED current ceilings differ. The pages now say that both
+  models have a cooler under the LED assembly, and that why the ceilings
+  differ is not known. The service manuals put the LED assembly on top of
+  the TE cooler, and the February 2006 manual, which covers the base F-135,
+  lists the cooler as a part. The base F-135's firmware readme records
+  improved light board temperature control, and open-pakon's captures show
+  a base F-135 init sending the same cooler writes.
+
 - **Correction, `resources/hardware-images.md`:** the opening said that
   everything on the page needs only the bottom plate off, and that nothing
   needs the scanner powered. The CCD module and the light board need the top

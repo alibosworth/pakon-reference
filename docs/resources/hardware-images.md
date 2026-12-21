@@ -117,10 +117,9 @@ be inferred from what has:
   the side away from the chip. The chip's part number would give the
   sensor's total and masked pixel counts from a datasheet, which bears
   directly on the `Offset` question in [calibration](../calibration.md).
-- **The light board of a base F-135.** It differs from the
-  [F-135+ light board](#the-light-board): the Plus has a thermoelectric
-  cooler and temperature sensing the base F-135 lacks, which is why their
-  LED current ceilings differ.
+- **The light board of a base F-135.** Its LED current ceilings differ from
+  those of the [F-135+ light board](#the-light-board). Why they differ is not
+  known.
 - **The motor board.** The motor and its encoder are identified under
   [the motor and its encoder](#the-motor-and-its-encoder), but not
   photographed.

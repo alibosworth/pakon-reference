@@ -231,10 +231,10 @@ that each CCD column's gain and offset are individually normalised.
 multiplication are visible in the OEM line processor; the exact
 gain-computation formula was reverse-engineered later (documented below).
 
-A practical constraint worth recording: on this hardware the lamp only
-illuminates while the film transport is running, so the bright calibration pass
-must be taken with the motor moving: the calibration is driven, not a
-motor-off measurement. [INFERRED] from the lamp/transport behaviour.
+The LEDs light with the motor stopped. On the F-135+ serial 16402, a light
+hold in open-pakon lit each LED with the motor stopped and the film
+transport removed. [CONFIRMED] on that unit, December 2026. So the bright
+calibration pass does not need the motor to run.
 
 ### The per-column gain formula (partial)
 

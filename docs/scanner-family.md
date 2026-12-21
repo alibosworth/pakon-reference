@@ -29,7 +29,7 @@ projects out:
   engine, TLB and TLC were added later.
 - **The F-135 and the F-135+ share one engine, `TLB.dll`, even though their
   controller boards differ.** The per-generation differences (bus addresses
-  `0x20`/`0x24` vs `0x40`/`0x44`, the TEC, the LED-current ceilings) are
+  `0x20`/`0x24` vs `0x40`/`0x44`, the LED-current ceilings) are
   handled inside that one build, keyed on which controller addresses answer
   the start-up probes.
 
@@ -140,7 +140,7 @@ ceiling tables it carries, one per controller address set; pakon-tlx-macos,
 | Light/CCD PIC | PICL (`PL`, PIC16) | PICL+ (`NL`, PIC18) | separate CCD board | separate CCD board |
 | Motor PIC | PICM (`PM`, PIC16) | PICM+ (`NM`, PIC18) | separate motor board | separate motor board |
 | Illumination | **LED** (R, G, B, IR) | **LED** (R, G, B, IR) | lamp (`LP` board) [DOCUMENTED, not observed] | **LED** (`LQ` board) |
-| CCD cooling (TEC) | no | **yes** | — | — |
+| Thermoelectric cooler (TEC) | under the LED assembly | under the LED assembly | — | — |
 | DX reading | in PICL | in PICL+ | dedicated `DX` board | dedicated `DY` board |
 | APS (IX240) film | no | no | yes (`AP` board) | yes (`AP` board) |
 
@@ -169,11 +169,21 @@ that is taken as documented, not observed.
   `0f05:f235`, the personality-driven firmware selection, and the host
   software's COM API (`tlx.dll`); the per-model engine DLL beneath it
   differs (see above). [DOCUMENTED]
+- **Both the F-135 and the F-135+ have a thermoelectric cooler under the LED
+  assembly.** The service manuals tell the technician to put the LED
+  assembly back on top of the TE cooler. [DOCUMENTED] from the *F135 Service
+  Manual* (PDF created 22 February 2006, SHA-256 starting `97cebc1c`), which
+  covers the base F-135 and lists the TE cooler as part `125159`, and from
+  the *F-135 / F-135 Plus Service Manual* (PDF created 28 February 2011,
+  SHA-256 starting `714dfb75`). The OEM firmware readme `ReadmeF135.txt`
+  (SHA-256 starting `7a98a1df`) gives "Improved light board temperature
+  control" as version 03 of the base F-135's `PL` firmware. [DOCUMENTED]
+  The cooler is driven with `0xD0`/`0xD1` in the init of both models (see
+  [command reference](command-reference.md)).
 - **F-135 vs F-135+:** the same FX2 firmware and USB identity (they are
   indistinguishable over USB), but different controller boards. The Plus PICs
   are PIC18 (vs PIC16), sit at bus addresses `0x40`/`0x44` (vs `0x20`/`0x24`),
-  add a thermoelectric CCD cooler (TEC, commands `0xD0`/`0xD1`), and integrate
-  DX reading into PICL+. On the host side both are driven by the same
+  and integrate DX reading into PICL+. On the host side both are driven by the same
   engine build, `TLB.dll`, which carries both address sets (see
   [above](#the-oem-host-software-stack)). [CONFIRMED on hardware, August 2026]: the shared FX2
   firmware, the inverted presence probes, and the Plus init (TEC, per-channel
