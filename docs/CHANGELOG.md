@@ -50,8 +50,9 @@ published; each entry links the page it touched. Newest first.
 
 - **Correction, `dx-barcode.md`:** the page explained the four DX bytes as
   two sensors, each able to read either side of the film. It now explains
-  them as two sensors with two receivers each, probably one receiver over
-  each of the barcode's two tracks. The old explanation did not account for
+  them as two sensors with two receivers each, one receiver over each of
+  the barcode's two tracks, because a reader needs both the clock track and
+  the data track. The old explanation did not account for
   two receivers in one sensor. Both explanations are inferences. The page
   also called a dead DX illuminator a leading candidate for the failure to
   decode on serial 16402. It now says a dead light source does not cause the

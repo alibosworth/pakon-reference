@@ -84,9 +84,9 @@ the OEM driver's DX command usage.
 Each DX sensor is a slotted, transmissive optical sensor. The film runs
 through the slot. A light source in one wall of the slot faces two receivers
 in the other wall. [CONFIRMED] on the F-135+ serial 16402, by the owner of the
-unit. The two receivers of a sensor probably sit over the two tracks of the DX
-barcode, the clock track and the data track. [INFERRED] from the receiver
-count and the layout of the barcode.
+unit. The DX barcode has two tracks, a clock track and a data track, and a
+reader needs both to decode it. So each receiver of a sensor reads one track.
+[INFERRED] from the receiver count and the layout of the barcode.
 
 The two sensors are the same part. [CONFIRMED] on this unit, by the owner. The
 sensor body is black and U-shaped, about 7.7 mm × 5.06 mm × 7.68 mm. The slot
