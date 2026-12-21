@@ -2,3 +2,5 @@ site/
 .cache/
 __pycache__/
 .venv/
+scratch/
+private-notes/

@@ -6,6 +6,64 @@ carried a confidence marker and turned out wrong is a normal event here,
 and hiding it would defeat the markers. Dates are when the change was
 published; each entry links the page it touched. Newest first.
 
+## 2026-12-20
+
+- **Correction, `resources/hardware-images.md`:** the page said four security
+  screws hold the bottom plate of the F-135+ serial 16402. It now says four
+  plain Torx T10 screws, which a standard T10 bit fits. The owner of the unit
+  checked the screws. "Security" told a reader to buy a tamper-proof bit that
+  is not necessary.
+
+- **Addition, `resources/hardware-images.md`:** an "Opening the scanner"
+  section. It gives the order in which the covers come off, and the drive,
+  thread, length and diameter of the screws, measured with calipers on the
+  F-135+ serial 16402. It adds facts from two Pakon service manuals in the
+  pakon-archive project: the Torx tool kept below the film catch bin, which
+  serial 16402 has no mounting points for, the
+  washers and shims under the film transport, and the warnings about the
+  transport bar, the LEDs, the glued lens and the CCD board's centre screws.
+  The shims set the skew of the transport at manufacture. The ones on serial
+  16402 are 1.05 mm thick.
+
+- **Addition, `resources/hardware-images.md`:** the marks on the motor and
+  its encoder in the F-135+ serial 16402, read by the owner of the unit. The
+  motor is a Globe Motors `415A836`, 12 V DC. The encoder is an Avago
+  `HEDS-5505 F04`, which its datasheet gives as 256 cycles per revolution on
+  two channels.
+
+- **Addition, `dx-barcode.md`:** sections on the DX sensors and the DX light
+  of the F-135+ serial 16402. Each sensor is a slotted, transmissive optical
+  sensor with one light source and two receivers. The page gives the body,
+  the clear liner, the marks, the five-wire cable and which wires go to which
+  side, with two photographs. The light source of the entrance sensor was
+  measured with a spectrometer: its peak is at 623 nm, 19.8 nm wide at half
+  the peak, and no light was measured from 715 nm to 730 nm, the top of the
+  meter's range. The opening paragraph now calls the DX sensor optical
+  instead of infrared.
+
+- **Correction, `dx-barcode.md`:** the page said DX reading uses a separate
+  IR path, marked as documented in "the service description". It now says a
+  separate optical path, and that on serial 16402 the light source emits
+  visible red-orange light at 623 nm. Whether it also emits infrared is not
+  known. The cited source was never identified: none of the three F-135
+  service manuals in pakon-archive mentions infrared. A measurement shows
+  visible light. The DxPots fact the paragraph also held is now sourced to
+  the OEM driver's DX commands, and the page adds the DX sensor's part
+  number, `125154`, from the February 2006 service manual.
+
+- **Correction, `dx-barcode.md`:** the page explained the four DX bytes as
+  two sensors, each able to read either side of the film. It now explains
+  them as two sensors with two receivers each, one receiver over each of
+  the barcode's two tracks, because a reader needs both the clock track and
+  the data track. The old explanation did not account for
+  two receivers in one sensor. Both explanations are inferences. The page
+  also called a dead DX illuminator a leading candidate for the failure to
+  decode on serial 16402. It now says a dead light source does not cause the
+  fault, because both light sources are lit and the measured light is
+  visible at 623 nm. The page also argued that the imaging light could
+  reach the DX receivers as background. That argument is removed: the DX
+  light source is measured directly.
+
 ## 2026-11-17
 
 - **Addition, `CONVENTIONS.md` and `AGENTS.md`:** a "What to leave out" part

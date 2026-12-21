@@ -1,7 +1,7 @@
 # The DX barcode subsystem
 
 35mm film carries a **DX barcode** along its edge, encoding the film product
-and speed. The scanners read it with a dedicated infrared sensor and use it to
+and speed. The scanners read it with a dedicated optical sensor and use it to
 pick film-specific processing. This subsystem is independent of the visible
 image path.
 
@@ -59,16 +59,23 @@ their existing product-code ranges, which is exactly what (95, 14) shows.
 
 ## Hardware and firmware
 
-DX reading uses a **separate IR path**, distinct from the imaging optics:
-illumination on one side of the film and a detector on the other, with analog
-gain set by adjustable pots ("DxPots"). [DOCUMENTED] from the service
-description.
+DX reading uses a **separate optical path**, distinct from the imaging
+optics. Each DX sensor has its own light source on one side of the film and
+detectors on the other (see
+[the DX sensors of serial 16402](#the-dx-sensors-of-serial-16402)).
+[CONFIRMED] on the F-135+ serial 16402. Adjustable pots ("DxPots") set the
+analog gain. [DOCUMENTED] from the OEM driver's DX commands. On serial 16402,
+the DX light source emits visible red-orange light, with its peak at 623 nm
+(see [the DX light](#the-dx-light)). [CONFIRMED] on that unit. Whether it also
+emits infrared light is not known.
 
 There are **two DX sensors, staggered** along the film track, placed so that
 between them they can read the code on either side of the film, and the one on
 the exit side doubles as the scanner's film-presence sensor. [DOCUMENTED,
-F-135 service manual] Their levels are read as four bytes from PICL register
-`0x93`. "DX sensor" below means the assembly as a whole; where a fault is
+F-135 service manual] The service manual lists the DX sensor as part number
+`125154`. [DOCUMENTED] from the *F135 Service Manual* in pakon-archive, PDF
+created 22 February 2006, SHA-256 starting `97cebc1c`. Their levels are read
+as four bytes from PICL register `0x93`. "DX sensor" below means the assembly as a whole; where a fault is
 attributed to the illumination or the detector, it says which.
 
 The barcode is decoded **inside the light-controller firmware** (PICL), not on
@@ -76,6 +83,61 @@ the host: the firmware interprets the analog signal and returns a pre-decoded
 result. The host sends commands to start/stop DX scanning, adjust the DxPots,
 and read the result; it never sees the raw analog waveform. [DOCUMENTED] from
 the OEM driver's DX command usage.
+
+### The DX sensors of serial 16402
+
+Each DX sensor is a slotted, transmissive optical sensor. The film runs
+through the slot. A light source in one wall of the slot faces two receivers
+in the other wall. [CONFIRMED] on the F-135+ serial 16402, by the owner of the
+unit. The DX barcode has two tracks, a clock track and a data track, and a
+reader needs both to decode it. So each receiver of a sensor reads one track.
+[INFERRED] from the receiver count and the layout of the barcode.
+
+The two sensors are the same part. [CONFIRMED] on this unit, by the owner. The
+sensor body is black and U-shaped, about 7.7 mm × 5.06 mm × 7.68 mm. The slot
+in the body is 6 mm deep. A clear plastic liner, 4.19 mm deep, sits inside the
+slot. The film runs through the narrower slot of the liner. The light of the
+light source spreads through the liner, and the edges of the liner glow.
+
+One face of the body carries the mark `2308` and a circled logo that reads
+`oci`. Another face carries `PAKH` and `CTY`. The maker is not identified. The cable of the
+sensor on the film entrance side carries the mark `JM-3`. [CONFIRMED] on this unit.
+
+A cable of five wires connects each sensor. The red and black wires go to the
+light source side. The yellow, blue and white wires go to the receiver side.
+[CONFIRMED] on this unit, by inspection. The function of each wire has not
+been measured. The red and black wires probably supply the light source. The
+other three are probably one output for each receiver and a shared supply or
+return. [INFERRED] from the wire count and the side each wire goes to.
+
+[![The face of a DX sensor with the mark 2308 and the circled logo, lit](resources/hardware-images/f135plus-dx-sensor-slot-face.jpg){ width="400" }](resources/hardware-images/f135plus-dx-sensor-slot-face.jpg){ target=_blank rel=noopener }
+[![The face of a DX sensor with the marks PAKH and CTY, lit](resources/hardware-images/f135plus-dx-sensor-window-face.jpg){ width="400" }](resources/hardware-images/f135plus-dx-sensor-window-face.jpg){ target=_blank rel=noopener }
+
+### The DX light
+
+The light sources of both sensors are lit when the scanner is on and idle,
+before a scan. The light looks amber to the eye. [CONFIRMED] on this unit, by
+the owner.
+
+The spectrum of the light source in the sensor on the film entrance side:
+
+| Measure | Value |
+|---|---|
+| Peak | 623 nm |
+| Half the peak | 611 nm to 631 nm (19.8 nm wide) |
+| Centroid | 619.5 nm |
+| Light outside 583 nm to 647 nm | less than 2% of the peak |
+| Light from 715 nm to 730 nm | none measured |
+
+[CONFIRMED] on serial 16402, 20 December 2026, two readings. The two readings
+agree to 0.1 nm. The instrument was an X-Rite ColorMunki Photo, read with
+ArgyllCMS 3.5.0 `spotread` in emissive mode at 3.3 nm steps. The meter rested
+against the edge of the liner. The scanner was on and idle, and no host
+software ran. The exit sensor is the same part, so its light source probably
+emits the same light. [INFERRED]
+
+The meter does not measure above 730 nm. Whether the sensor also emits
+infrared light is not known.
 
 ## Per-model differences
 
@@ -329,23 +391,24 @@ sensor on the film exit side of the scanner also acts as a film sensor, which
 will warn the operator that there is still film inside the scanner if a new
 scan is initiated".
 
-That accounts for the four bytes and their timing: two staggered positions,
-each able to read either side of the film, gives four detector readings, and a
-strip advancing reaches one stagger about four seconds before the other.
-[INFERRED from the manual's arrangement and the observed pattern] The OEM's
+That accounts for the four bytes and their timing: two staggered sensors,
+each with two receivers, give four detector readings, and a strip advancing
+reaches one sensor about four seconds before the other. The two receivers of a
+sensor drop together, because the film covers both at once.
+[INFERRED from the manual's arrangement, the receivers seen on serial 16402
+and the observed pattern] The OEM's
 `FilmTrackTest` is consistent with it: the call takes a "DX pots adjust" flag,
 is documented for use "if the scanner is having trouble reading DX codes", and
 fails with `EC_DXBadSwing`, so the swing it measures is these sensors' swing.
 
 So the DX detectors respond to light, respond to film, and are not dead, yet
 nothing has shown them seeing barcode modulation and the controller has never
-returned a decoded code. That does **not** show the DX illuminator is working:
-the imaging illuminant has its own IR channel for Digital ICE shining across
-the film path towards the CCD, so a detector near that path sees it as
-background regardless, and film attenuates the background exactly as it would
-the DX light. **A dead or weak DX illuminator is a leading candidate**, along
-with the optics, the gain, and the controller's decoder.
-[CONFIRMED readings; the cause INFERRED and open]
+returned a decoded code. The DX light sources of this unit are lit, and the
+light source of the sensor on the entrance side emits at 623 nm (see
+[the DX light](#the-dx-light)). So a dead light source does not cause the
+fault. [CONFIRMED] Whether the light is weaker than designed is not known.
+The optics, the gain and the controller's decoder remain candidates.
+[INFERRED; the cause is open]
 
 What would separate them: reading register `0x93` with the lamp off, so that
 any remaining signal is the DX illuminator's own; running a high contrast edge
