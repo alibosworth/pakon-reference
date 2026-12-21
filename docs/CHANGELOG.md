@@ -8,6 +8,13 @@ published; each entry links the page it touched. Newest first.
 
 ## 2026-12-21
 
+- **Update, `resources/backlight-spectra.md`:** renamed `resources/light-spectra.md`
+  to `resources/backlight-spectra.md`, added a normalised SVG plot of the red,
+  green and blue LED emission spectra (`f135plus-16402-leds.svg`), summarised
+  the light board LED layout, added standard spectral terms (peak wavelength,
+  FWHM, SPD, narrowband RGB) and source links, and moved the DX light CSV link
+  directly onto `dx-barcode.md`.
+
 - **Correction, `calibration.md`:** the page said that the lamp lights only
   while the film transport runs, so the bright calibration pass must be
   taken with the motor moving. [INFERRED] It now says the LEDs light with the

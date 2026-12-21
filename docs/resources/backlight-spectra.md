@@ -1,16 +1,29 @@
-# Light spectra
+# Backlight spectra
 
-The spectra on this page are from one F-135+, serial 16402. They were
-measured on 20 December 2026. The LEDs are identified in
-[the light board](hardware-images.md#the-light-board).
+The emission spectra on this page are from the backlight of one Pakon
+F-135+, serial 16402. They were measured on 20 December 2026. If you can
+contribute data from other units, please get in touch or
+[open a pull request](https://github.com/alibosworth/pakon-reference/pulls).
+
+The light board holds one blue power LED, one green power LED, four 5 mm red
+LEDs and four 5 mm infrared LEDs. [CONFIRMED] on serial 16402. For more
+information and photographs, see
+[the light board](hardware-images.md#the-light-board) on the hardware
+photographs page.
 
 ## The LEDs
 
-| LED | Peak | Half the peak | Centroid |
+| LED | Peak wavelength | Half-peak band (FWHM) | Centroid |
 |---|---|---|---|
 | Red | 673 nm | 660.6 nm to 685.7 nm (25.1 nm wide) | 672.1 nm |
 | Green | 523 nm | 506.9 nm to 541.5 nm (34.6 nm wide) | 527.3 nm |
 | Blue | 457 nm | 445.3 nm to 468.3 nm (23.1 nm wide) | 459.2 nm |
+
+The full spectral power distribution (SPD) for each narrowband RGB LED is in
+[`f135plus-16402-leds.csv`](light-spectra/f135plus-16402-leds.csv) (see
+[Data](#data)).
+
+![Normalised emission spectra of the Pakon F-135+ serial 16402 blue, green and red LEDs](light-spectra/f135plus-16402-leds.svg)
 
 [CONFIRMED] on serial 16402. Each value is from the mean of three readings,
 with the baseline subtracted. At each wavelength, the three readings of an
@@ -28,8 +41,10 @@ the meter.
 
 ### Method
 
-The instrument was an X-Rite ColorMunki Photo, read with ArgyllCMS 3.5.0
-`spotread` in emissive mode. It reads from 380 nm to 730 nm in 3.3 nm steps.
+The spectral data for this unit (serial 16402) was collected with an X-Rite
+ColorMunki Photo spectrophotometer, read with ArgyllCMS 3.5.0 `spotread` in
+emissive mode. It reads from 380 nm to 730 nm
+[in 3.3 nm steps](https://www.argyllcms.com/doc/instruments.html).
 The same instrument was later sold as the X-Rite i1Studio, and then as the
 Calibrite ColorChecker Studio.
 
@@ -44,7 +59,7 @@ light board.
 The meter rested on the sheet and was not moved between readings.
 
 Each LED was lit alone by a light hold in a development branch of
-open-pakon. The hold set the current and the duty below, with the motor
+[open-pakon](https://github.com/jorshhh/open-pakon). The hold set the current and the duty below, with the motor
 stopped. The currents and the 100% duties are this unit's values from an
 open-pakon light calibration earlier the same day.
 
@@ -80,10 +95,3 @@ every reading as `spotread` reported it, with the baseline in its own
 column. Nothing is subtracted. The values are relative. The meter rested on
 the acrylic, not at a calibrated distance, so they are not an absolute
 measure of the light.
-
-## The DX light
-
-The spectrum of the light source in the DX sensor on the film entrance side
-is given in [DX barcode](../dx-barcode.md#the-dx-light). The two readings
-are in [`f135plus-16402-dx-light.csv`](light-spectra/f135plus-16402-dx-light.csv),
-as `spotread` reported them. No baseline was read.
