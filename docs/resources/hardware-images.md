@@ -5,8 +5,8 @@ claims about the hardware can be checked rather than taken on trust. They also
 give an owner something to compare against when they open their own machine.
 
 Everything on this page is **one F-135+**, serial 16402. The main board was
-photographed from its component side on 24 August 2026, and the CCD module on
-20 December 2026. Getting to that view needs
+photographed from its component side on 24 August 2026. The CCD module and
+the light board were photographed on 20 December 2026. Getting to that view needs
 the bottom plate off, with the scanner unplugged. Nothing here requires the
 scanner to be powered, and there is no reason to power it with the plate off.
 
@@ -112,9 +112,10 @@ be inferred from what has:
   the side away from the chip. The chip's part number would give the
   sensor's total and masked pixel counts from a datasheet, which bears
   directly on the `Offset` question in [calibration](../calibration.md).
-- **The light board**, which differs between the two models: the Plus has a
-  thermoelectric cooler and temperature sensing the base F-135 lacks, which is
-  why their LED current ceilings differ.
+- **The light board of a base F-135.** It differs from the
+  [F-135+ light board](#the-light-board): the Plus has a thermoelectric
+  cooler and temperature sensing the base F-135 lacks, which is why their
+  LED current ceilings differ.
 - **The motor board.** The motor and its encoder are identified under
   [the motor and its encoder](#the-motor-and-its-encoder), but not
   photographed.
@@ -299,6 +300,43 @@ The February 2006 manual lists the CCD board as part number `125038` and the
 CCD chip as part number `123528`. [DOCUMENTED] That manual covers the base
 F-135. Whether `125038` is the same module as the `2F9518` in this F-135+ is
 not known.
+
+## The light board
+
+A label on the board reads `2F9520A`, `Rev A4` and `0930`. A second label
+carries a barcode and `SSVY32`. [CONFIRMED] on this unit. `0930` is probably
+a date code, 2009 week 30. [INFERRED] from the format.
+
+The board has ten LEDs, inside a circle about 30 mm across. A white plastic
+ring, held by two screws, surrounds them. [CONFIRMED] on this unit.
+
+| Row | LEDs | Colour |
+|---|---|---|
+| 1 | `D1`, a power LED under a clear dome | blue |
+| 1 | `D2`, a power LED under a clear dome | green |
+| 2 | four 5 mm LEDs with purple-tinted lenses, in two pairs | infrared |
+| 3 | four 5 mm LEDs with clear lenses, in two pairs | red |
+
+The rows are numbered from the edge of the board where `D1` and `D2` sit.
+
+[CONFIRMED] on this unit. The blue, green and red LEDs were seen lit. The
+infrared LEDs were identified with only the infrared channel driven, at
+current 6 and duty 400 of 599. The four LEDs of row 2 then showed a faint
+glow on a phone camera and on a laptop webcam. The eye saw no light. The
+glow stopped when the drive stopped.
+
+[![The F-135+ light board, with each LED labelled](hardware-images/f135plus-light-board-annotated.jpg)](hardware-images/f135plus-light-board-annotated.jpg){ target=_blank rel=noopener }
+
+[![The LEDs of the F-135+ light board, with the blue, green and red LEDs lit](hardware-images/f135plus-light-board-lit.jpg)](hardware-images/f135plus-light-board-lit.jpg){ target=_blank rel=noopener }
+
+The red and infrared LEDs point outwards, away from the centre of the ring.
+With the scanner assembled, a white cylinder on the film transport sits over
+the LEDs. The light leaves the cylinder through a slit in its side.
+[CONFIRMED] on this unit. The cylinder probably mixes the light of the
+separate LEDs. [INFERRED]
+
+The board also carries `D11`, a diode near the connector, `V1` and `C1`. A
+part of the scanner covers the lower edge of the board in the photographs.
 
 ## The motor and its encoder
 

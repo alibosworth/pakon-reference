@@ -8,6 +8,14 @@ published; each entry links the page it touched. Newest first.
 
 ## 2026-12-21
 
+- **Addition, `resources/hardware-images.md`:** a section on the light board
+  of the F-135+ serial 16402 (label `2F9520A` Rev A4), with a labelled
+  photograph and a photograph with the LEDs lit. It identifies each LED:
+  `D1` blue and `D2` green power LEDs, four infrared LEDs and four red LEDs.
+  The infrared LEDs were identified by driving the infrared channel alone
+  and watching them on two cameras. "What is missing" now lists only the
+  light board of a base F-135.
+
 - **Addition, `resources/hardware-images.md`:** a section on the CCD module
   of the F-135+ serial 16402 (PCB `125451` Rev A, label `2F9518` Rev A4),
   with four photographs of the side away from the CCD chip. It identifies an
