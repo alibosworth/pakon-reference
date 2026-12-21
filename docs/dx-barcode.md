@@ -60,18 +60,22 @@ their existing product-code ranges, which is exactly what (95, 14) shows.
 ## Hardware and firmware
 
 DX reading uses a **separate optical path**, distinct from the imaging
-optics: illumination on one side of the film and a detector on the other, with
-analog gain set by adjustable pots ("DxPots"). [DOCUMENTED] from the service
-description. The service description calls it an IR path. On the F-135+
-serial 16402, the DX light source emits visible red-orange light, with its
-peak at 623 nm (see [the DX light](#the-dx-light)). [CONFIRMED] on that unit.
-Whether it also emits infrared light is not known.
+optics. Each DX sensor has its own light source on one side of the film and
+detectors on the other (see
+[the DX sensors of serial 16402](#the-dx-sensors-of-serial-16402)).
+[CONFIRMED] on the F-135+ serial 16402. Adjustable pots ("DxPots") set the
+analog gain. [DOCUMENTED] from the OEM driver's DX commands. On serial 16402,
+the DX light source emits visible red-orange light, with its peak at 623 nm
+(see [the DX light](#the-dx-light)). [CONFIRMED] on that unit. Whether it also
+emits infrared light is not known.
 
 There are **two DX sensors, staggered** along the film track, placed so that
 between them they can read the code on either side of the film, and the one on
 the exit side doubles as the scanner's film-presence sensor. [DOCUMENTED,
-F-135 service manual] Their levels are read as four bytes from PICL register
-`0x93`. "DX sensor" below means the assembly as a whole; where a fault is
+F-135 service manual] The service manual lists the DX sensor as part number
+`125154`. [DOCUMENTED] from the *F135 Service Manual* in pakon-archive, PDF
+created 22 February 2006, SHA-256 starting `97cebc1c`. Their levels are read
+as four bytes from PICL register `0x93`. "DX sensor" below means the assembly as a whole; where a fault is
 attributed to the illumination or the detector, it says which.
 
 The barcode is decoded **inside the light-controller firmware** (PICL), not on

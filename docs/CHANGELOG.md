@@ -42,10 +42,14 @@ published; each entry links the page it touched. Newest first.
   instead of infrared.
 
 - **Correction, `dx-barcode.md`:** the page said DX reading uses a separate
-  IR path. It now says a separate optical path, and that on serial 16402 the
-  light source emits visible red-orange light at 623 nm. Whether it also
-  emits infrared is not known. The old claim gave infrared as the only light,
-  and a measurement shows visible light.
+  IR path, marked as documented in "the service description". It now says a
+  separate optical path, and that on serial 16402 the light source emits
+  visible red-orange light at 623 nm. Whether it also emits infrared is not
+  known. The cited source was never identified: none of the three F-135
+  service manuals in pakon-archive mentions infrared. A measurement shows
+  visible light. The DxPots fact the paragraph also held is now sourced to
+  the OEM driver's DX commands, and the page adds the DX sensor's part
+  number, `125154`, from the February 2006 service manual.
 
 - **Correction, `dx-barcode.md`:** the page explained the four DX bytes as
   two sensors, each able to read either side of the film. It now explains
