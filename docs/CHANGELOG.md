@@ -37,16 +37,15 @@ published; each entry links the page it touched. Newest first.
   the clear liner, the marks, the five-wire cable and which wires go to which
   side, with two photographs. The light source of the entrance sensor was
   measured with a spectrometer: its peak is at 623 nm, 19.8 nm wide at half
-  the peak, and no light was measured above 715 nm. Two cameras that showed
-  the infrared LEDs of the light board showed no infrared light at the
-  sensor. The opening paragraph now calls the DX sensor optical instead of
-  infrared.
+  the peak, and no light was measured from 715 nm to 730 nm, the top of the
+  meter's range. The opening paragraph now calls the DX sensor optical
+  instead of infrared.
 
 - **Correction, `dx-barcode.md`:** the page said DX reading uses a separate
   IR path. It now says a separate optical path, and that on serial 16402 the
-  light is visible red-orange light at 623 nm. The service description calls
-  the path IR, but the measurement shows visible light. The old claim told a
-  reader to look for an infrared fault.
+  light source emits visible red-orange light at 623 nm. Whether it also
+  emits infrared is not known. The old claim gave infrared as the only light,
+  and a measurement shows visible light.
 
 - **Correction, `dx-barcode.md`:** the page explained the four DX bytes as
   two sensors, each able to read either side of the film. It now explains

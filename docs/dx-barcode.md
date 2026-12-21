@@ -63,8 +63,9 @@ DX reading uses a **separate optical path**, distinct from the imaging
 optics: illumination on one side of the film and a detector on the other, with
 analog gain set by adjustable pots ("DxPots"). [DOCUMENTED] from the service
 description. The service description calls it an IR path. On the F-135+
-serial 16402, the DX light is visible red-orange light, with its peak at
-623 nm (see [the DX light](#the-dx-light)). [CONFIRMED] on that unit.
+serial 16402, the DX light source emits visible red-orange light, with its
+peak at 623 nm (see [the DX light](#the-dx-light)). [CONFIRMED] on that unit.
+Whether it also emits infrared light is not known.
 
 There are **two DX sensors, staggered** along the film track, placed so that
 between them they can read the code on either side of the film, and the one on
@@ -131,12 +132,8 @@ against the edge of the liner. The scanner was on and idle, and no host
 software ran. The exit sensor is the same part, so its light source probably
 emits the same light. [INFERRED]
 
-The meter does not measure above 730 nm, so it cannot show an infrared light
-source. With the sensor lit, a phone front camera and a laptop webcam showed
-no light at the sensor other than the visible light. The same two cameras
-showed the infrared LEDs of the light board, lit during the same session.
-[CONFIRMED] on this unit. So the sensor probably has no infrared light
-source. [INFERRED]
+The meter does not measure above 730 nm. Whether the sensor also emits
+infrared light is not known.
 
 ## Per-model differences
 
