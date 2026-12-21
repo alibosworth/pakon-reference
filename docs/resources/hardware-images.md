@@ -339,7 +339,7 @@ the LEDs. The light leaves the cylinder through a slit in its side.
 separate LEDs. [INFERRED]
 
 The spectra of the red, green and blue LEDs are in
-[light spectra](light-spectra.md).
+[backlight spectra](backlight-spectra.md).
 
 The board also carries `D11`, a diode near the connector, `V1` and `C1`. A
 part of the scanner covers the lower edge of the board in the photographs.
