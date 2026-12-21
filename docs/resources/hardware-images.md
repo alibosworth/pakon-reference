@@ -5,10 +5,11 @@ claims about the hardware can be checked rather than taken on trust. They also
 give an owner something to compare against when they open their own machine.
 
 Everything on this page is **one F-135+**, serial 16402. The main board was
-photographed from its component side on 24 August 2026. The CCD module and
-the light board were photographed on 20 December 2026. Getting to that view needs
-the bottom plate off, with the scanner unplugged. Nothing here requires the
-scanner to be powered, and there is no reason to power it with the plate off.
+photographed from its component side on 24 August 2026, with the bottom
+plate off and the scanner unplugged. The CCD module and the light board were
+photographed on 20 December 2026, with the top case off. The film transport
+was removed for the light board. The light board was also photographed with
+the scanner powered and its LEDs lit.
 
 ## Opening the scanner
 
@@ -70,10 +71,14 @@ The shims set the skew of the film transport. A skewed transport gives a
 slanted image. Pakon set the skew when it calibrated the scanner at
 manufacture. [DOCUMENTED] from the 2011 service manual.
 
+Do not remove the bar across the back of the transport. The 2011 service
+manual gives this warning without a reason. The transport is pushed against
+the bar when it goes back in, so the bar probably sets its position.
+[INFERRED]
+
 Before you lift the transport, record where each shim is. Put each shim back
-in the same position. Push the transport against the bar across the back of
-the scanner, then tighten the four screws. Do not remove that bar. Lower the
-transport carefully, because its light cavity fits inside the light ring on
+in the same position. Push the transport against the bar, then tighten the
+four screws. Lower the transport carefully, because its light cavity fits inside the light ring on
 the LED board, and it can bend the LEDs. [DOCUMENTED] from the 2011 service
 manual.
 
@@ -112,10 +117,9 @@ be inferred from what has:
   the side away from the chip. The chip's part number would give the
   sensor's total and masked pixel counts from a datasheet, which bears
   directly on the `Offset` question in [calibration](../calibration.md).
-- **The light board of a base F-135.** It differs from the
-  [F-135+ light board](#the-light-board): the Plus has a thermoelectric
-  cooler and temperature sensing the base F-135 lacks, which is why their
-  LED current ceilings differ.
+- **The light board of a base F-135.** Its LED current ceilings differ from
+  those of the [F-135+ light board](#the-light-board). Why they differ is not
+  known.
 - **The motor board.** The motor and its encoder are identified under
   [the motor and its encoder](#the-motor-and-its-encoder), but not
   photographed.
@@ -206,8 +210,7 @@ Spartan-IIE is SRAM-based, so `U18` has to be given its bitstream every time
 the scanner powers up, exactly as the FX2 is given `Pakon7.hex`. There is no
 configuration PROM beside it, and the FX2 image is far too small to contain a
 150K-gate bitstream, so the configuration arrives from somewhere else. The OEM
-package carries a "CCD FPGA file" alongside its controller images, which is the
-obvious candidate but is not documented here yet.
+package carries a "CCD FPGA file" alongside its controller images.
 
 The CCD module has a second FPGA, a Spartan-II at `U13`, with a part beside
 it that is probably its configuration PROM (see
@@ -343,7 +346,8 @@ part of the scanner covers the lower edge of the board in the photographs.
 
 ## The motor and its encoder
 
-Read off the parts by the owner of the unit. Not photographed.
+The owner of the unit read the marks off the parts. The parts were not
+photographed.
 
 | Part | Marks | What it is |
 |---|---|---|

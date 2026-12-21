@@ -109,7 +109,7 @@ programmed at the factory and not part of the USB power-on load:
 | Model | Light/CCD | Motor | Notes |
 |---|---|---|---|
 | F-135 | PICL (PL-series, PIC16) | PICM (PM-series, PIC16) | |
-| F-135+ | PICL+ (NL-series, PIC18) | PICM+ (NM-series, PIC18) | adds TEC, integrated DX |
+| F-135+ | PICL+ (NL-series, PIC18) | PICM+ (NM-series, PIC18) | integrated DX |
 | F-235 | separate CCD board | separate motor board | dedicated DX board |
 | F-335 | separate CCD board | separate motor board | LED illumination, dedicated DX board |
 

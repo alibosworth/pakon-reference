@@ -124,7 +124,7 @@ The spectrum of the light source in the sensor on the film entrance side:
 | Measure | Value |
 |---|---|
 | Peak | 623 nm |
-| Half the peak | 611 nm to 631 nm (19.8 nm wide) |
+| Half the peak | 611.2 nm to 631.0 nm (19.8 nm wide) |
 | Centroid | 619.5 nm |
 | Light outside 583 nm to 647 nm | less than 2% of the peak |
 | Light from 715 nm to 730 nm | none measured |
@@ -413,8 +413,8 @@ fault. [CONFIRMED] Whether the light is weaker than designed is not known.
 The optics, the gain and the controller's decoder remain candidates.
 [INFERRED; the cause is open]
 
-What would separate them: reading register `0x93` with the lamp off, so that
-any remaining signal is the DX illuminator's own; running a high contrast edge
+What would separate them: reading register `0x93` with the LEDs of the light
+board off, so that the levels show how much DX light reaches the detectors; running a high contrast edge
 code past the sensors and watching for fast modulation on any of the four
 bytes; and letting a Film Track Test run to completion, since its own results
 report per-sensor swing.
@@ -439,9 +439,9 @@ resolution and Digital ICE configurations. What remains open:
   to its length in image rows, implying about 1. The two have not been
   reconciled.
 - **why no barcode modulation reaches sensors that are otherwise healthy.**
-  The DX sensors respond to light and to film, so the remaining candidates are
-  the DX illuminator, the optics, the analog gain, and the controller's
-  decoder.
+  The DX sensors respond to light and to film, and the DX light sources are
+  lit, so the remaining candidates are a DX light weaker than designed, the
+  optics, the analog gain, and the controller's decoder.
 - **the distance along the film path from the DX detectors to the CCD line**,
   measured on the machine. The engine carries two constants that are plainly
   distances, and converting them at a 38 mm frame pitch gives the shift it

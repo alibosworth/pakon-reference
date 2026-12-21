@@ -236,11 +236,10 @@ readme warns about in capitals. More photographs are on the
 ## Open questions
 
 - Whether sustained LED current above the board's ceiling causes lasting
-  damage, and whether that differs between the F-135 and the F-135+: the
-  Plus has a thermoelectric cooler and temperature sensing on the light board
-  (the `0xD0`/`0xD1` init and the `0x84`/`0x88` temperature reads), the base
-  F-135 does not, so the same over-current may be tolerated on one and not
-  the other.
+  damage, and whether that differs between the F-135 and the F-135+. The
+  two models have different light boards and different LED current
+  ceilings, so the same over-current may be tolerated on one and not the
+  other.
 - Whether the EEPROM contents can really become unstable when read more
   than once within a single power cycle, as one project reports of its unit
   (later reads differing from the first while still reporting success), and

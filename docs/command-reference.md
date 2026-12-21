@@ -36,10 +36,13 @@ See [ppb-protocol.md](ppb-protocol.md) for the frame format these ride in.
 | `0x91` | WRITE | 3 | SetScanLineParams | scan-line/resolution parameters; also resets the position counter reported by `0x90` [CONFIRMED] |
 | `0x92` | CMD | 0 | EndAcquisition | end CCD acquisition; closes the DX decode window [CONFIRMED] |
 | `0x93` | READ | 4 | ReadDxSensors | one byte per DX photodetector; polled at ~3 ms by the Film Track Test [CONFIRMED live on an F-135+] |
-| `0xD0`/`0xD1` | WRITE | 1 | SetTEC 1/2 | thermoelectric cooler; F-135+ only |
+| `0xD0`/`0xD1` | WRITE | 1 | SetTEC 1/2 | thermoelectric cooler under the LED assembly |
 
-`0xD0`/`0xD1` (TEC control) appear only on the F-135+, whose CCD is cooled.
-[DOCUMENTED from the trace]
+`0xD0`/`0xD1` (TEC control) are in the init of the F-135+. [DOCUMENTED from
+the trace] The init of a base F-135 sends the same writes, and the
+controller acknowledges them. [DOCUMENTED] from open-pakon's captures of
+serial 3054. On both models the cooler sits under the LED assembly, not the
+CCD (see [scanner family](scanner-family.md#shared-vs-distinct)).
 
 > **Caution: TEC control could potentially damage hardware.** The `0xD0`
 > (setpoint) and `0xD1` (enable/mode) byte semantics are not understood, and it
@@ -85,7 +88,7 @@ exactly in the trace.
 ### Initialisation
 Bridge reset (HostReset ×3 + HostSetMode) → motor reset + init → module-info
 read from each controller → CCD/light configuration (light config, per-channel
-exposure, TEC on the Plus, colour matrix, enable) → motor speed ramp + config →
+exposure, TEC, colour matrix, enable) → motor speed ramp + config →
 disengage to clear the film path → enter an idle poll loop. [DOCUMENTED] as a
 fixed sequence, byte-identical across sessions in the trace.
 
