@@ -131,10 +131,13 @@ The spectrum of the light source in the sensor on the film entrance side:
 
 [CONFIRMED] on serial 16402, 20 December 2026, two readings. The two readings
 agree to 0.1 nm. The instrument was an X-Rite ColorMunki Photo, read with
-ArgyllCMS 3.5.0 `spotread` in emissive mode at 3.3 nm steps. The meter rested
+ArgyllCMS 3.5.0 `spotread` in emissive mode at 3.3 nm steps. The width
+includes the optical bandwidth of the meter, so the true width is the same or
+narrower (see [light spectra](resources/light-spectra.md#method)). The meter rested
 against the edge of the liner. The scanner was on and idle, and no host
-software ran. The exit sensor is the same part, so its light source probably
-emits the same light. [INFERRED]
+software ran. The readings are in
+[light spectra](resources/light-spectra.md#the-dx-light). The exit sensor is
+the same part, so its light source probably emits the same light. [INFERRED]
 
 The meter does not measure above 730 nm. Whether the sensor also emits
 infrared light is not known.

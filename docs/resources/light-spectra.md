@@ -1,0 +1,82 @@
+# Light spectra
+
+Spectra of the light sources of one F-135+, serial 16402, measured on
+20 December 2026. The LEDs are identified in
+[the light board](hardware-images.md#the-light-board).
+
+## The LEDs
+
+| LED | Peak | Half the peak | Centroid |
+|---|---|---|---|
+| Red | 673 nm | 660.6 nm to 685.7 nm (25.1 nm wide) | 672.1 nm |
+| Green | 523 nm | 506.9 nm to 541.5 nm (34.6 nm wide) | 527.3 nm |
+| Blue | 457 nm | 445.3 nm to 468.3 nm (23.1 nm wide) | 459.2 nm |
+
+[CONFIRMED] on serial 16402. Each value is from the mean of three readings,
+with the baseline subtracted. At each wavelength, the three readings of an
+LED agree to within 0.3% of the peak.
+
+The green LED was also read at 5% of its duty. The peak and the centroid
+did not change, and the width changed by 0.3 nm. The output at 100% was
+20.5 times the output at 5%. The ratio of the duties was 20.6.
+[CONFIRMED] on this unit. So the output of the green LED is proportional
+to its duty. [INFERRED] from two duties.
+
+The infrared LEDs were not measured. Their light is outside the range of
+the meter.
+
+### Method
+
+The instrument was an X-Rite ColorMunki Photo, read with ArgyllCMS 3.5.0
+`spotread` in emissive mode. It reads from 380 nm to 730 nm in 3.3 nm steps.
+The same instrument was later sold as the X-Rite i1Studio, and then as the
+Calibrite ColorChecker Studio.
+
+The meter reports 10 nm steps on its own. The high-resolution mode of
+ArgyllCMS, used here, reports 3.3 nm steps. The optical bandwidth of the
+meter is not published. Each width in the tables includes it, so the true
+width of a light source is the same or narrower. [INFERRED]
+
+The film transport was removed, so the white cylinder did not cover the
+LEDs. A sheet of milky acrylic, 4.6 mm thick, rested about 16.5 mm above the
+light board.
+The meter rested on the sheet and was not moved between readings.
+
+Each LED was lit alone by a light hold in a development branch of
+open-pakon. The hold set the current and the duty below, with the motor
+stopped. The currents and the 100% duties are this unit's values from an
+open-pakon light calibration earlier the same day.
+
+| LED | Current | Duty, of a period of 982 |
+|---|---|---|
+| Red | 3 | 23 (5%) |
+| Green | 7 | 392 (100%) and 19 (5%) |
+| Blue | 6 | 6 (5%) |
+
+The red LED saturated the meter at 25% of its duty. The baseline is a
+reading with the scanner on and no LED lit. Its largest value was 0.0005, against peaks of
+1.4 to 57.
+
+The acrylic does not pass all wavelengths equally. Its transmission was
+measured separately against a light panel. Across the band of each LED it
+changes by less than 0.08. Dividing a spectrum by the transmission moves its
+centroid by less than 0.3 nm. So the acrylic does not change the band
+shapes in the table. [CONFIRMED] by calculation.
+
+The acrylic passes about 0.6 of the light at the blue LED's wavelengths and
+about 0.73 at the red LED's. Each LED was also read at a different current
+and duty. So the readings do not show how bright the LEDs are compared with
+each other.
+
+### Data
+
+[`f135plus-16402-leds.csv`](light-spectra/f135plus-16402-leds.csv) holds
+every reading as `spotread` reported it, with the baseline in its own
+column. Nothing is subtracted.
+
+## The DX light
+
+The spectrum of the light source in the DX sensor on the film entrance side
+is given in [DX barcode](../dx-barcode.md#the-dx-light). The two readings
+are in [`f135plus-16402-dx-light.csv`](light-spectra/f135plus-16402-dx-light.csv),
+as `spotread` reported them. No baseline was read.
