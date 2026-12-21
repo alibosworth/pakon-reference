@@ -8,6 +8,14 @@ published; each entry links the page it touched. Newest first.
 
 ## 2026-12-21
 
+- **Addition, `resources/light-spectra.md`:** a new page with the spectra of
+  the red, green and blue LEDs of the F-135+ serial 16402: peak, width at
+  half the peak, and centroid, from three readings each, with the method and
+  the readings as CSV. It also shows that the green LED's output is
+  proportional to its duty, and holds the readings of the DX light as CSV.
+  The light board section and the DX page link to it. The DX page now says
+  that the width of the DX light includes the meter's optical bandwidth.
+
 - **Addition, `resources/hardware-images.md`:** a section on the light board
   of the F-135+ serial 16402 (label `2F9520A` Rev A4), with a labelled
   photograph and a photograph with the LEDs lit. It identifies each LED:
