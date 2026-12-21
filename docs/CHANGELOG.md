@@ -6,6 +6,24 @@ carried a confidence marker and turned out wrong is a normal event here,
 and hiding it would defeat the markers. Dates are when the change was
 published; each entry links the page it touched. Newest first.
 
+## 2026-12-21
+
+- **Addition, `resources/hardware-images.md`:** a section on the CCD module
+  of the F-135+ serial 16402 (PCB `125451` Rev A, label `2F9518` Rev A4),
+  with four photographs of the side away from the CCD chip. It identifies an
+  Analog Devices AD9826 analog front end at `U1`, a second FPGA (a Xilinx
+  Spartan-II XC2S30) at `U13`, a Pakon-labelled part at `U12` that is
+  probably its configuration PROM, and four Linear Technology LT1763
+  regulators. It adds the part numbers of the CCD board and the CCD chip
+  from the February 2006 service manual. "What is missing" now lists the
+  CCD chip instead of the whole board.
+
+- **Correction, `resources/hardware-images.md`:** "The FPGA holds nothing
+  when it is off" treated the main board's `U18` as the scanner's only FPGA,
+  and gave the OEM's "CCD FPGA file" as the obvious source of its
+  configuration. The CCD module has a second FPGA, so the section now says
+  that the file could configure either one, and that which one is not known.
+
 ## 2026-12-20
 
 - **Correction, `resources/hardware-images.md`:** the page said four security
