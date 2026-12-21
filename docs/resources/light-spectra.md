@@ -1,7 +1,7 @@
 # Light spectra
 
-Spectra of the light sources of one F-135+, serial 16402, measured on
-20 December 2026. The LEDs are identified in
+The spectra on this page are from one F-135+, serial 16402. They were
+measured on 20 December 2026. The LEDs are identified in
 [the light board](hardware-images.md#the-light-board).
 
 ## The LEDs
@@ -16,9 +16,10 @@ Spectra of the light sources of one F-135+, serial 16402, measured on
 with the baseline subtracted. At each wavelength, the three readings of an
 LED agree to within 0.3% of the peak.
 
-The green LED was also read at 5% of its duty. The peak and the centroid
-did not change, and the width changed by 0.3 nm. The output at 100% was
-20.5 times the output at 5%. The ratio of the duties was 20.6.
+The green LED was also read at 5% of its calibrated duty. The peak did not
+change. The centroid moved by 0.2 nm, and the width by 0.3 nm. The total
+output at 100% was 20.6 times the total output at 5%, and the peak was 20.5
+times higher. The ratio of the duties was 20.6.
 [CONFIRMED] on this unit. So the output of the green LED is proportional
 to its duty. [INFERRED] from two duties.
 
@@ -47,11 +48,13 @@ open-pakon. The hold set the current and the duty below, with the motor
 stopped. The currents and the 100% duties are this unit's values from an
 open-pakon light calibration earlier the same day.
 
-| LED | Current | Duty, of a period of 982 |
-|---|---|---|
-| Red | 3 | 23 (5%) |
-| Green | 7 | 392 (100%) and 19 (5%) |
-| Blue | 6 | 6 (5%) |
+| LED | Current | Calibrated duty | Duty read, as a share of the calibrated duty |
+|---|---|---|---|
+| Red | 3 | 469 | 23 (5%) |
+| Green | 7 | 392 | 392 (100%) and 19 (5%) |
+| Blue | 6 | 138 | 6 (5%) |
+
+Each duty is a count out of a period of 982.
 
 The red LED saturated the meter at 25% of its duty. The baseline is a
 reading with the scanner on and no LED lit. Its largest value was 0.0005, against peaks of
@@ -59,9 +62,11 @@ reading with the scanner on and no LED lit. Its largest value was 0.0005, agains
 
 The acrylic does not pass all wavelengths equally. Its transmission was
 measured separately against a light panel. Across the band of each LED it
-changes by less than 0.08. Dividing a spectrum by the transmission moves its
-centroid by less than 0.3 nm. So the acrylic does not change the band
-shapes in the table. [CONFIRMED] by calculation.
+changes by less than 0.08. Dividing a spectrum by the transmission changes
+its width by less than 0.1 nm and moves its centroid by less than 0.3 nm.
+The peak stays at the same step, except for green at 5%, where it moves one
+step across the flat top of the band. So the acrylic does not change the
+values in the table by more than 0.3 nm. [CONFIRMED] by calculation.
 
 The acrylic passes about 0.6 of the light at the blue LED's wavelengths and
 about 0.73 at the red LED's. Each LED was also read at a different current
@@ -72,7 +77,9 @@ each other.
 
 [`f135plus-16402-leds.csv`](light-spectra/f135plus-16402-leds.csv) holds
 every reading as `spotread` reported it, with the baseline in its own
-column. Nothing is subtracted.
+column. Nothing is subtracted. The values are relative. The meter rested on
+the acrylic, not at a calibrated distance, so they are not an absolute
+measure of the light.
 
 ## The DX light
 
