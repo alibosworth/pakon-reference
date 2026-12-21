@@ -8,6 +8,23 @@ published; each entry links the page it touched. Newest first.
 
 ## 2026-12-21
 
+- **Correction, `resources/hardware-images.md`:** the opening said that
+  everything on the page needs only the bottom plate off, and that nothing
+  needs the scanner powered. The CCD module and the light board need the top
+  case off, the light board needs the film transport out, and one photograph
+  shows the LEDs lit. The opening now says how each part was reached. The
+  FPGA section no longer calls the "CCD FPGA file" the obvious candidate for
+  `U18`, since the next paragraph says which FPGA it configures is not
+  known. The warning about the bar across the back of the transport now
+  comes before the step, and says the manual gives no reason.
+
+- **Correction, `dx-barcode.md`:** the follow-up list still named the DX
+  illuminator as a candidate cause of the DX fault, though a dead light
+  source is ruled out. It now names a DX light weaker than designed. The
+  proposed `0x93` test no longer rests on the imaging light as a background,
+  an argument removed earlier. The half-peak edges of the DX light are now
+  given to 0.1 nm, to match the width.
+
 - **Addition, `resources/light-spectra.md`:** a new page with the spectra of
   the red, green and blue LEDs of the F-135+ serial 16402: peak, width at
   half the peak, and centroid, from three readings each, with the method and
