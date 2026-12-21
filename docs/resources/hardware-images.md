@@ -4,8 +4,9 @@ Photographs of the inside of a scanner, taken for this reference, so that
 claims about the hardware can be checked rather than taken on trust. They also
 give an owner something to compare against when they open their own machine.
 
-Everything on this page is **one F-135+**, serial 16402, photographed from the
-component side of its main board on 24 August 2026. Getting to that view needs
+Everything on this page is **one F-135+**, serial 16402. The main board was
+photographed from its component side on 24 August 2026, and the CCD module on
+20 December 2026. Getting to that view needs
 the bottom plate off, with the scanner unplugged. Nothing here requires the
 scanner to be powered, and there is no reason to power it with the plate off.
 
@@ -107,7 +108,8 @@ replacement CCD chip needs Pakon's calibration tools. [DOCUMENTED] from the
 Most of the scanner. Nothing below has been photographed, and none of it can
 be inferred from what has:
 
-- **The CCD board.** The most valuable gap. Its part number would give the
+- **The CCD chip.** The [CCD module](#the-ccd-module) is photographed from
+  the side away from the chip. The chip's part number would give the
   sensor's total and masked pixel counts from a datasheet, which bears
   directly on the `Offset` question in [calibration](../calibration.md).
 - **The light board**, which differs between the two models: the Plus has a
@@ -206,6 +208,11 @@ configuration PROM beside it, and the FX2 image is far too small to contain a
 package carries a "CCD FPGA file" alongside its controller images, which is the
 obvious candidate but is not documented here yet.
 
+The CCD module has a second FPGA, a Spartan-II at `U13`, with a part beside
+it that is probably its configuration PROM (see
+[the CCD module](#the-ccd-module)). The name "CCD FPGA file" fits `U13` as
+well as `U18`. Which FPGA the file configures is not known. [INFERRED]
+
 The consequence for the rest of the reference: the scan-window and gain
 registers described in [calibration](../calibration.md) are registers in logic
 the **host itself loads**, not fixed silicon. Whatever those banks mean is a
@@ -242,6 +249,56 @@ Marks that have been read but not identified, in case someone recognises one:
 
 `JM83AF` on the `U39` motor driver and `JM83AB` on `U33` share a prefix, so
 that field is a National lot code rather than part of either part number.
+
+## The CCD module
+
+The silkscreen reads `F135 CCD Module`, `(C) Copyright 2003 Pakon, Inc`,
+`Made in USA` and `PCB:125451 RevA`. A label reads `2F9518`, `Rev A4` and
+`0931`. A second label carries a barcode and `SSVYK6`. [CONFIRMED] on this
+unit. `0931` is probably a date code, 2009 week 31. [INFERRED] from the
+format.
+
+The photographs show the side of the board away from the CCD chip, with the
+board in the scanner. The leads of the CCD chip come through the middle of
+the board in two rows.
+
+[![The CCD module of an F-135+, from the side away from the CCD chip](hardware-images/f135plus-ccd-module.jpg)](hardware-images/f135plus-ccd-module.jpg){ target=_blank rel=noopener }
+
+| Designator | Marks | What it is |
+|---|---|---|
+| `U1` | Analog Devices logo, `AD9826K`, `#0809`, `1388111.1` | Analog Devices AD9826, a 16-bit analog front end for CCD sensors, with three channels. Each channel has correlated double sampling, a programmable gain amplifier and an offset DAC. Date code `0809` |
+| `U13` | Xilinx logo, `SPARTAN`, `XC2S30`, `VQG100AMS0705`, `D3062437A`, `5C` | Xilinx Spartan-II FPGA, 30K system gates, 100-pin quad flat package, speed grade 5, commercial temperature range |
+| `U12` | white label `125266C`, `0824` | A 20-pin package with a Pakon part number on a label stuck to it, as on `U34` and `U11` of the main board |
+| `JP1` | none | A 2 × 7 pin header beside `U12` and `U13` |
+| `U3`, `U4` | Fairchild logo, `74ACTQ244`, `PJ7AA` | Octal buffers with three-state outputs |
+| `U5`, `U6` | Fairchild logo, `74ACTQ574`, `PJ7AA` | Octal D flip-flops with three-state outputs, beside the ribbon cable connector |
+| `U8`, `U9`, `U10`, `U11` | Linear Technology logo, `1763`, `17635`, `176333`, `176325` | Linear Technology LT1763 low-noise regulators |
+| `U7` | not legible in the photographs | A crystal oscillator in a metal case |
+| `LED1` to `LED4` | none | Four small surface-mount LEDs |
+
+[CONFIRMED] the marks, read from the photographs. The functions are
+[DOCUMENTED] from the manufacturers' part numbers.
+
+The suffixes on `U8` to `U11` probably give the output voltages: adjustable,
+5 V, 3.3 V and 2.5 V. [INFERRED] from the top marks. `U12` is probably the
+configuration PROM of `U13`, and `JP1` the header that programs them.
+[INFERRED] from the positions of the parts. `U1` is probably the part that
+the OEM programs with the CCD gain and offset before a scan (see
+[calibration](../calibration.md)). [INFERRED] from the part's function.
+
+The ribbon cable to the main board carries a label that starts `JP-2 SIDE`.
+The rest of the label was not legible. [CONFIRMED] on this unit.
+
+[![U1, the AD9826 analog front end, and the regulators U8 and U9](hardware-images/f135plus-ccd-module-ad9826-u1.jpg)](hardware-images/f135plus-ccd-module-ad9826-u1.jpg){ target=_blank rel=noopener }
+
+[![U13, the Spartan-II FPGA, the buffers U3 and U4, and the regulators U10 and U11](hardware-images/f135plus-ccd-module-fpga-u13.jpg)](hardware-images/f135plus-ccd-module-fpga-u13.jpg){ target=_blank rel=noopener }
+
+[![The flip-flops U5 and U6 and the ribbon cable connector](hardware-images/f135plus-ccd-module-connector.jpg)](hardware-images/f135plus-ccd-module-connector.jpg){ target=_blank rel=noopener }
+
+The February 2006 manual lists the CCD board as part number `125038` and the
+CCD chip as part number `123528`. [DOCUMENTED] That manual covers the base
+F-135. Whether `125038` is the same module as the `2F9518` in this F-135+ is
+not known.
 
 ## The motor and its encoder
 
