@@ -99,8 +99,8 @@ in the body is 6 mm deep. A clear plastic liner, 4.19 mm deep, sits inside the
 slot. The film runs through the narrower slot of the liner. The light of the
 light source spreads through the liner, and the edges of the liner glow.
 
-One face of the body carries the mark `2308` and a circled logo. Another face
-carries `PAKH` and `CTY`. The maker is not identified. The cable of the
+One face of the body carries the mark `2308` and a circled logo that reads
+`oci`. Another face carries `PAKH` and `CTY`. The maker is not identified. The cable of the
 sensor on the film entrance side carries the mark `JM-3`. [CONFIRMED] on this unit.
 
 A cable of five wires connects each sensor. The red and black wires go to the
@@ -110,8 +110,8 @@ been measured. The red and black wires probably supply the light source. The
 other three are probably one output for each receiver and a shared supply or
 return. [INFERRED] from the wire count and the side each wire goes to.
 
-[![The slot face of a DX sensor, lit, with the mark 2308 and the circled logo](resources/hardware-images/f135plus-dx-sensor-slot-face.jpg){ width="400" }](resources/hardware-images/f135plus-dx-sensor-slot-face.jpg){ target=_blank rel=noopener }
-[![The face of a DX sensor with the marks PAKH and CTY, lit](resources/hardware-images/f135plus-dx-sensor-window-face.jpg){ width="300" }](resources/hardware-images/f135plus-dx-sensor-window-face.jpg){ target=_blank rel=noopener }
+[![The face of a DX sensor with the mark 2308 and the circled logo, lit](resources/hardware-images/f135plus-dx-sensor-slot-face.jpg){ width="400" }](resources/hardware-images/f135plus-dx-sensor-slot-face.jpg){ target=_blank rel=noopener }
+[![The face of a DX sensor with the marks PAKH and CTY, lit](resources/hardware-images/f135plus-dx-sensor-window-face.jpg){ width="400" }](resources/hardware-images/f135plus-dx-sensor-window-face.jpg){ target=_blank rel=noopener }
 
 ### The DX light
 
